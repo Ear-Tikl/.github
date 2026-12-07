@@ -3,7 +3,7 @@
 [![MusicGen model card](https://img.shields.io/badge/Hugging%20Face-MusicGen-ffcc4d?logo=huggingface&logoColor=black)](https://huggingface.co/facebook/musicgen-small)
 [![Player licence](https://img.shields.io/github/license/Ear-Tikl/tiklr-next-custom-player?label=player%20license)](https://github.com/Ear-Tikl/tiklr-next-custom-player/blob/main/LICENSE)
 
-EarTikl is our prototype for making music from a prompt and playing it on the web. Send the [MusicGen API](https://github.com/Ear-Tikl/tiklr-musicgen-flask-server) something like *slow jazz piano with brushed drums* and it gives you a link to a clip. The player still gets its tracks from a separate catalog, so for now you open the generated clip from that link.
+EarTikl is our prototype for making music from text. Send *slow jazz piano with brushed drums* to the [MusicGen API](https://github.com/Ear-Tikl/tiklr-musicgen-flask-server) to get a link to a clip. The web player uses its own catalog for now.
 
 ## Start here
 
@@ -23,7 +23,5 @@ flowchart LR
     Player -->|Plays track URL| Host["Audio host"]
     Prompt["Text prompt"] --> MusicGen["Flask and MusicGen"]
     MusicGen -->|Uploads WAV| Cloudinary
-    Player -.->|Generation hookup unfinished| MusicGen
+    Player -.->|Work in progress| MusicGen
 ```
-
-We use Meta’s pretrained MusicGen. The notebooks and WavCraft run on their own. This prototype has no published audio-quality evaluation.
